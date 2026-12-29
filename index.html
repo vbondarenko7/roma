@@ -15,10 +15,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
 <style>
-/* Страница для Ромы. Собирает её sync.py из задачи.json: вместо {{…}} встают дата, отбор, разделы и список.
-   Оформление — то же, что у доски V (доска.html): два шрифта, один акцентный цвет.
-   Рома смотрит с телефона: на экране один раздел, панель разделов прижата к низу, под большой палец.
-   Без скрипта страница остаётся длинным списком, а панель работает как переходы. */
 :root {
   --bg: #f1f3f0;
   --surface: #fbfcfb;
@@ -104,7 +100,6 @@ button { font: inherit; color: inherit; }
 }
 .stamp { margin: 0; font-size: var(--t-ui); color: var(--ink-3); }
 
-/* отбор по проекту */
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .chip {
   appearance: none;
@@ -128,7 +123,6 @@ button { font: inherit; color: inherit; }
 .chip:active { background: var(--line-2); }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 
-/* панель разделов */
 .tabs {
   display: grid;
   grid-auto-flow: column;
@@ -159,7 +153,6 @@ button { font: inherit; color: inherit; }
 .tab[aria-current="true"] { color: var(--ink); border-top-color: var(--ink); }
 .tab[aria-current="true"] .l { font-weight: 600; }
 .tab[aria-current="true"] .n { color: var(--ink); }
-/* единственное место, где работает акцент: то, что ждёт Рому */
 .tab[data-s="ask"] .n { color: var(--accent); }
 .tab.is-zero .n { color: var(--ink-3); font-weight: 400; }
 
@@ -197,7 +190,6 @@ button { font: inherit; color: inherit; }
 .proj:last-child { border-bottom: 0; }
 .proj-h { margin: 0; padding-top: 0.625rem; display: grid; gap: 0.3rem; align-content: start; justify-items: start; }
 .proj-name { font-size: var(--t-ui); line-height: 1.35; color: var(--ink-3); text-wrap: pretty; }
-/* метка проекта — как табличка на съезде с шоссе */
 .tag {
   display: inline-block;
   padding: 0 0.375rem;
@@ -221,7 +213,6 @@ button { font: inherit; color: inherit; }
 
 @media (max-width: 44rem) {
   .lede { display: none; }
-  /* отбор — лента в одну строку с прокруткой вбок: задачи видны с первого экрана */
   .chips {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -310,7 +301,7 @@ button { font: inherit; color: inherit; }
   var sec = groups[0].id, proj = "";
 
   function show() {
-    groups.forEach(function (g, i) {  /* вкладки и разделы идут в одном порядке */
+    groups.forEach(function (g, i) {
       var n = 0;
       q(".proj", g).forEach(function (p) {
         p.hidden = !!proj && p.getAttribute("data-p") !== proj;
@@ -339,10 +330,10 @@ button { font: inherit; color: inherit; }
   chips.forEach(function (c) {
     c.addEventListener("click", function () {
       var p = c.getAttribute("data-p");
-      proj = p === proj ? "" : p;  /* второе нажатие снимает отбор */
+      proj = p === proj ? "" : p;
       show();
       if (empty.hidden) return;
-      for (var i = 0; i < groups.length; i++) {  /* в открытом разделе по проекту пусто — открыть первый, где есть строки */
+      for (var i = 0; i < groups.length; i++) {
         if (!tabs[i].classList.contains("is-zero")) { sec = groups[i].id; show(); break; }
       }
     });
